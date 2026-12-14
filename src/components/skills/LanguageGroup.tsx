@@ -9,7 +9,7 @@ type LanguageGroupProps = {
 export const LanguageGroup = ({ language }: LanguageGroupProps) => {
   return (
     <div className="flex items-start gap-2">
-      <div className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white/40 text-black/60 px-3 py-1.5">
+      <div className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white/40 text-white px-3 py-1.5">
         <SkillIcon
           name={language.name}
           imageUrl={language.imageUrl}

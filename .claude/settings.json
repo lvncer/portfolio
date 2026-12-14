@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git switch *)",
+      "Bash(python3 -)",
+      "Bash(bunx biome *)",
+      "Bash(bun run *)",
+      "ClaudeInChromeDomain(localhost:3123)",
+      "mcp__claude-in-chrome__browser_batch",
+      "Bash(lsof -nP -iTCP -sTCP:LISTEN)",
+      "Bash(awk '{print $1, $2, $9}')"
+    ]
+  }
+}

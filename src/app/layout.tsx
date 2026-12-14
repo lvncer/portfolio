@@ -63,8 +63,8 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem
+          // ブラウザの保存値や OS 設定に左右されないようダーク固定 (トップは globals.css で白)
+          forcedTheme="dark"
           disableTransitionOnChange
         >
           <div className="relative z-10 min-h-screen bg-background gradient-bg">
