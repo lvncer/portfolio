@@ -75,6 +75,10 @@ const MoreMenu = () => {
   )
 }
 
+// 大見出しの文字サイズと行数。見出しの下に何か置くときにも使う
+export const HEADLINE_SIZE_VARS =
+  "[--fs:12vw] [--lines:4] sm:[--fs:min(7.2vw,17svh)] sm:[--lines:2]"
+
 // 大見出しがスクロールに合わせて縮み、ヘッダーのロゴに入れ替わる
 export const HomeHeader = ({ progress }: { progress: MotionValue<number> }) => {
   const headlineScale = useTransform(progress, [0, 0.4], [1, 0.08])
@@ -88,7 +92,9 @@ export const HomeHeader = ({ progress }: { progress: MotionValue<number> }) => {
   const actionsY = useMotionTemplate`calc(var(--drop) * ${rest})`
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 [--drop:calc(var(--lines)*var(--fs)*0.92_+_1rem)] [--fs:12vw] [--lines:4] sm:[--fs:min(7.2vw,17svh)] sm:[--lines:2]">
+    <header
+      className={`${HEADLINE_SIZE_VARS} pointer-events-none fixed inset-x-0 top-0 z-50 [--drop:calc(var(--lines)*var(--fs)*0.92_+_1rem)]`}
+    >
       <motion.div
         style={{ opacity: headerOpacity }}
         className="absolute inset-x-0 top-0 h-16 border-b border-neutral-100 bg-white/90 backdrop-blur"

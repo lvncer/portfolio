@@ -8,13 +8,16 @@ import {
 } from "framer-motion"
 import Image from "next/image"
 import { useRef } from "react"
+import { MerryChristmas } from "@/components/christmas/MerryChristmas"
 import { HomeHeader } from "@/components/home/HomeHeader"
 import { NameMarquee } from "@/components/home/NameMarquee"
 import { HERO_IMAGE, HOME_NAME, HOME_PROFILE } from "@/constants/home"
+import { useChristmasActive } from "@/hooks/useChristmasActive"
 
 // 1〜2画面目。画像を固定したまま、スクロール量で周りを切り替える
 export const Intro = () => {
   const ref = useRef<HTMLElement>(null)
+  const isChristmas = useChristmasActive()
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
@@ -41,6 +44,8 @@ export const Intro = () => {
             <NameMarquee />
           </motion.div>
 
+          <MerryChristmas progress={scrollYProgress} />
+
           <motion.div
             style={{ scale: imageScale, y: imageY }}
             className={`absolute inset-x-0 mx-auto aspect-[3/4] w-[min(90vw,48svh)] origin-bottom [--lift:20svh] [--zoom:1.08] lg:[--lift:0px] lg:[--zoom:1.25] ${
@@ -63,10 +68,17 @@ export const Intro = () => {
 
           <motion.div
             style={{ opacity: detailsOpacity, y: detailsY }}
-            className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/90 to-transparent px-4 pb-6 pt-16 lg:inset-x-auto lg:bottom-10 lg:left-8 lg:max-w-[calc(50vw_-_30svh_-_4rem)] lg:bg-none lg:p-0"
+            // クリスマス中は右下のツリーと本文が重ならないように右を空ける
+            className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white/90 to-transparent px-4 pb-6 pt-16 lg:inset-x-auto lg:bottom-10 lg:left-8 lg:max-w-[calc(50vw_-_30svh_-_4rem)] lg:bg-none lg:p-0 ${
+              isChristmas ? "max-lg:pr-20 [word-break:auto-phrase]" : ""
+            }`}
           >
             <h2 className="sr-only">{HOME_NAME}</h2>
-            <p className="text-2xl font-bold text-neutral-950 lg:text-[length:clamp(1.25rem,1.8vw,2.25rem)]">
+            <p
+              className={`text-2xl font-bold text-neutral-950 lg:text-[length:clamp(1.25rem,1.8vw,2.25rem)] ${
+                isChristmas ? "max-lg:text-[length:min(5.4vw,1.5rem)]" : ""
+              }`}
+            >
               {HOME_PROFILE.school}
             </p>
             <p className="mt-1 text-lg font-medium text-neutral-800 lg:mt-2 lg:text-[length:clamp(1rem,1.2vw,1.5rem)]">

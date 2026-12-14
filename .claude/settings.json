@@ -8,7 +8,11 @@
       "ClaudeInChromeDomain(localhost:3123)",
       "mcp__claude-in-chrome__browser_batch",
       "Bash(lsof -nP -iTCP -sTCP:LISTEN)",
-      "Bash(awk '{print $1, $2, $9}')"
+      "Bash(awk '{print $1, $2, $9}')",
+      "Bash(git fetch *)",
+      "Bash(bun x *)",
+      "Bash(cat src/components/PixelSnow.css; echo \"==================\"; cat src/components/PixelSnow.jsx; echo \"==================\"; grep -n '\"three\"' package.json; ls node_modules/three/package.json 2>/dev/null; grep -c . /dev/null)",
+      "Read(//dev/**)"
     ]
   }
 }
