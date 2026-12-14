@@ -6,7 +6,9 @@
       "Bash(bunx biome *)",
       "Bash(bun run *)",
       "ClaudeInChromeDomain(localhost:3123)",
-      "mcp__claude-in-chrome__browser_batch"
+      "mcp__claude-in-chrome__browser_batch",
+      "Bash(lsof -nP -iTCP -sTCP:LISTEN)",
+      "Bash(awk '{print $1, $2, $9}')"
     ]
   }
 }
