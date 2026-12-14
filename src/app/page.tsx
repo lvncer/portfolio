@@ -1,3 +1,4 @@
+import { ChristmasDecorations } from "@/components/christmas/ChristmasDecorations"
 import { CapabilitySection } from "@/components/home/CapabilitySection"
 import { Intro } from "@/components/home/Intro"
 import { SocialLinks } from "@/components/home/SocialLinks"
@@ -9,6 +10,7 @@ export default function Home() {
       <Intro />
       <CapabilitySection />
       <SocialLinks />
+      <ChristmasDecorations />
     </div>
   )
 }

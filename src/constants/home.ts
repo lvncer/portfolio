@@ -26,3 +26,6 @@ export const CAPABILITY = {
 
 // 画像を public/images/ に置いてパスを書くと表示される。null の間は仮枠
 export const CAPABILITY_IMAGE: string | null = "/images/sprite40_t60.png"
+
+// 右下のクリスマスツリー。画像を public/images/ に置いてパスを書くと表示される。null の間は仮枠
+export const CHRISTMAS_TREE_IMAGE: string | null = "/images/ctree.png"
