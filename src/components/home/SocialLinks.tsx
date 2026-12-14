@@ -7,12 +7,6 @@ export const SocialLinks = () => {
       className="relative py-2 pb-12 overflow-hidden scroll-mt-32"
       id="contact"
     >
-      {/* Minimal overlay */}
-      <div className="absolute inset-0 bg-black/10" />
-
-      {/* Single subtle background element */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-500/3 rounded-full blur-3xl" />
-
       <div className="relative z-10 container mx-auto px-4">
         <div className="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-16 lg:gap-24 items-center max-w-6xl mx-auto">
           {/* Right side - Social links */}
@@ -23,19 +17,19 @@ export const SocialLinks = () => {
                   <div className="rounded-xl p-6">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-4">
-                        <div className="bg-white/10 rounded-lg p-3">
-                          <link.icon className="h-6 w-6 text-white/80" />
+                        <div className="bg-neutral-100 rounded-lg p-3">
+                          <link.icon className="h-6 w-6 text-neutral-800" />
                         </div>
                         <div>
-                          <div className="text-lg font-light text-white">
+                          <div className="text-lg font-light text-neutral-950">
                             {link.title}
                           </div>
-                          <div className="text-sm text-gray-400 font-extralight">
+                          <div className="text-sm text-neutral-500 font-light">
                             {link.description}
                           </div>
                         </div>
                       </div>
-                      <ArrowRight className="w-5 h-5 text-gray-400" />
+                      <ArrowRight className="w-5 h-5 text-neutral-400" />
                     </div>
                   </div>
 
@@ -58,10 +52,10 @@ export const SocialLinks = () => {
           {/* Left side - Simple text */}
           <div className="space-y-6">
             <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl font-light tracking-tighter text-white">
+              <h2 className="text-5xl md:text-6xl font-light tracking-tighter text-neutral-950">
                 Connect
-              </h1>
-              <p className="text-xl md:text-2xl text-gray-300 font-extralight leading-relaxed max-w-lg">
+              </h2>
+              <p className="text-xl md:text-2xl text-neutral-600 font-light leading-relaxed max-w-lg">
                 Let&apos;s build something amazing together.
               </p>
             </div>

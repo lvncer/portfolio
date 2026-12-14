@@ -1,13 +1,16 @@
 "use client"
 
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 import { useHalloweenActive } from "@/hooks/useHalloweenActive"
 import halloweenImg from "../../../public/images/halloween.png"
 
 export function HalloweenCornerImage() {
   const isHalloween = useHalloweenActive()
 
-  if (!isHalloween) return null
+  const pathname = usePathname()
+
+  if (!isHalloween || pathname === "/") return null
 
   return (
     <Image

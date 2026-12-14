@@ -1,11 +1,16 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import GhostFibers from "@/components/GhostFibers"
 import Squares from "@/components/Squares"
 import { useHalloweenActive } from "@/hooks/useHalloweenActive"
 
 export function SeasonalBackground() {
   const isHalloween = useHalloweenActive()
+  const pathname = usePathname()
+
+  // トップページは白背景で統一するため演出を出さない
+  if (pathname === "/") return null
 
   if (!isHalloween) {
     return (

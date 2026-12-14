@@ -5,17 +5,9 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
+import { NAV_ITEMS } from "@/constants/nav-items"
 import { cn } from "@/lib/utils"
 import l from "../../public/images/l.png"
-
-// ナビゲーション項目の定義
-const navItems = [
-  { path: "/", label: "Home" },
-  { path: "/skills", label: "Skills" },
-  { path: "/experiences", label: "Experience" },
-  { path: "/projects", label: "Projects" },
-  { path: "/gallery", label: "Gallery" },
-]
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -25,6 +17,9 @@ export default function Navbar() {
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
   }
+
+  // トップページは専用ヘッダー (HomeHeader) を使う
+  if (pathname === "/") return null
 
   return (
     <nav className="fixed top-8 left-0 right-0 z-50 mx-2 md:mx-24 rounded-3xl bg-black/20 dark:bg-black/20 backdrop-blur-xl border border-white/10 dark:border-white/10 shadow-xl">
@@ -54,7 +49,7 @@ export default function Navbar() {
 
         {/* デスクトップ用ナビゲーション */}
         <div className="hidden md:flex items-center gap-8">
-          {navItems.map(({ path, label }) => (
+          {NAV_ITEMS.map(({ path, label }) => (
             <Link
               key={path}
               href={path}
@@ -89,7 +84,7 @@ export default function Navbar() {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-background/80 backdrop-blur-xl border-t border-border/40 rounded-b-3xl">
           <nav className="container mx-auto px-4 py-6 flex flex-col space-y-2">
-            {navItems.map(({ path, label }) => (
+            {NAV_ITEMS.map(({ path, label }) => (
               <Link
                 key={path}
                 href={path}
